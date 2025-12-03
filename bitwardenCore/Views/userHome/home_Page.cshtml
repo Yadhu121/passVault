@@ -1,0 +1,58 @@
+﻿@model List<bitwardenCore.Models.homeclass>
+
+<h2>Your Vault</h2>
+
+<form asp-controller="userHome" asp-action="home_Page" method="post">
+    <div>
+        <label>Site Name</label>
+        <input type="text" name="siteName" required />
+    </div>
+    <br />
+    <div>
+        <label>Username / Email</label>
+        <input type="text" name="Username" required />
+    </div>
+    <br />
+    <div>
+        <label>Password</label>
+        <input type="password" name="pass" required />
+    </div>
+    <br />
+    <input type="submit" value="Add" />
+</form>
+
+<hr />
+
+@if (TempData["msg"] != null)
+{
+    <script>
+        alert('@TempData["msg"]');
+    </script>
+}
+
+<h3>Saved entries</h3>
+
+@if (Model != null && Model.Count > 0)
+{
+    <table border="1" cellpadding="6" cellspacing="0">
+        <tr>
+            <th>ID</th>
+            <th>Site</th>
+            <th>Username</th>
+            <th>Password</th>
+        </tr>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.passId</td>
+                <td>@item.siteName</td>
+                <td>@item.Username</td>
+                <td>@item.pass</td>
+            </tr>
+        }
+    </table>
+}
+else
+{
+    <p>No entries yet.</p>
+}

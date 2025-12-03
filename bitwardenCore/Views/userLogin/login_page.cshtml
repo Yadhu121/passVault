@@ -1,0 +1,27 @@
+﻿@model bitwardenCore.Models.User
+
+<h2>Login Page</h2>
+
+<form asp-controller="userLogin" asp-action="on_Click" method="post">
+    <div>
+        <label>Email</label>
+        <input type="email" name="Email" required />
+    </div>
+    <br />
+    <div>
+        <label>Password</label>
+        <input type="password" name="passwordHash" required /> <br />
+    </div>
+    <br />
+    <input type="submit" value="Login" />
+</form>
+
+@{
+    if (TempData["msg"] != null)
+    {
+        <script>
+            document.getElementsByName('Email').value="";
+            document.getElementsByName('passwordHash').value="";
+        </script>
+    }
+}
